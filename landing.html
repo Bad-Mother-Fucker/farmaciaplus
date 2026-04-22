@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Farmacia+ trasforma lo spazio inutilizzato della tua farmacia in un ambulatorio a tempo. Tre flussi di ricavi per ogni visita. Break-even a 2 prenotazioni al mese.">
+  <title>Farmacia+ — Attiva visite mediche nella tua farmacia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary:       #2A6F97;
+      --secondary:     #52B788;
+      --accent:        #F4A261;
+      --bg:            #F0F5FA;
+      --surface:       #FFFFFF;
+      --text:          #1A1A2E;
+      --text-muted:    #6B7280;
+      --border:        #E2E8F0;
+      --danger:        #EF4444;
+
+      --shadow-card:   0 4px 24px rgba(42,111,151,0.08);
+      --shadow-hover:  0 8px 32px rgba(42,111,151,0.16);
+      --shadow-btn:    0 4px 12px rgba(244,162,97,0.4);
+      --shadow-pricing:0 8px 40px rgba(42,111,151,0.16);
+
+      --radius-card:   16px;
+      --radius-btn:    8px;
+      --radius-badge:  100px;
+      --radius-img:    12px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    @media (min-width: 768px) {
+      .container { padding: 0 48px; }
+    }
+
+    @media (min-width: 1024px) {
+      .container { padding: 0 64px; }
+    }
+
+    /* ===== SECTION SPACING ===== */
+    .section {
+      padding: 48px 0;
+    }
+
+    @media (min-width: 768px) {
+      .section { padding: 96px 0; }
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #1A1A2E;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 16px 32px;
+      border-radius: var(--radius-btn);
+      box-shadow: var(--shadow-btn);
+      transition: background 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background: #E8954F;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(244,162,97,0.5);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-ghost {
+      display: inline-block;
+      background: transparent;
+      color: var(--primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 14px 30px;
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-btn);
+      transition: background 200ms ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(42,111,151,0.06);
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    .h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 36px;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .h2 {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 28px;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .h3 {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    @media (min-width: 768px) {
+      .h1 { font-size: 52px; }
+      .h2 { font-size: 36px; }
+    }
+
+    .section-headline {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 28px;
+      line-height: 1.2;
+      color: var(--text);
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    @media (min-width: 768px) {
+      .section-headline { font-size: 36px; margin-bottom: 64px; }
+    }
+
+    /* ===== FADE-UP ANIMATION ===== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 300ms ease-out, transform 300ms ease-out;
+    }
+
+    .fade-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #FFFFFF;
+      box-shadow: 0 1px 0 var(--border), 0 2px 8px rgba(42,111,151,0.06);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 768px) {
+      .navbar-inner { padding: 16px 48px; }
+    }
+
+    @media (min-width: 1024px) {
+      .navbar-inner { padding: 16px 64px; }
+    }
+
+    .navbar-logo {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--primary);
+    }
+
+    .navbar-nav {
+      display: none;
+      list-style: none;
+      gap: 32px;
+    }
+
+    @media (min-width: 768px) {
+      .navbar-nav { display: flex; }
+    }
+
+    .navbar-nav a {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      transition: color 200ms;
+    }
+
+    .navbar-nav a:hover { color: var(--primary); }
+
+    .navbar-cta {
+      font-size: 14px;
+      padding: 10px 20px;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: var(--bg);
+      padding: 48px 0;
+    }
+
+    @media (min-width: 768px) {
+      .hero { padding: 80px 0; }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+      }
+    }
+
+    .hero-content { }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(42,111,151,0.08);
+      color: var(--primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: var(--radius-badge);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-headline {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 36px;
+      line-height: 1.12;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-headline { font-size: 52px; }
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 32px;
+      max-width: 520px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 32px;
+    }
+
+    .hero-friction {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .hero-social-proof {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-social-proof-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    .hero-social-proof-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .hero-image-wrap {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 16px 48px rgba(42,111,151,0.18);
+    }
+
+    .hero-image-wrap img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (min-width: 768px) {
+      .hero-image-wrap img { height: 520px; }
+    }
+
+    /* ===== PROBLEM SECTION ===== */
+    .problem-section {
+      background: var(--surface);
+    }
+
+    .stat-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .stat-cards { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 32px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      transition: transform 200ms ease, box-shadow 200ms ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .stat-card-icon {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      background: rgba(42,111,151,0.06);
+      border-radius: 12px;
+    }
+
+    .stat-kpi {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 48px;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 12px;
+    }
+
+    .stat-body {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .problem-closing {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 24px;
+      color: var(--text);
+      text-align: center;
+      margin-top: 48px;
+    }
+
+    /* ===== SOLUTION SECTION ===== */
+    .solution-section {
+      background: var(--bg);
+    }
+
+    .solution-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .solution-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+      }
+    }
+
+    .solution-image-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 16px 48px rgba(42,111,151,0.14);
+      order: -1;
+    }
+
+    @media (min-width: 768px) {
+      .solution-image-wrap { order: 0; }
+    }
+
+    .solution-image-wrap img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+    }
+
+    @media (min-width: 768px) {
+      .solution-image-wrap img { height: 460px; }
+    }
+
+    .solution-content { }
+
+    .solution-headline {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 28px;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .solution-headline { font-size: 36px; }
+    }
+
+    .solution-sub {
+      font-size: 17px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .solution-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .solution-bullet {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* ===== HOW IT WORKS ===== */
+    .how-section {
+      background: var(--surface);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    @media (min-width: 768px) {
+      .steps-grid { grid-template-columns: repeat(3, 1fr); gap: 48px; }
+    }
+
+    .step-card {
+      position: relative;
+      padding-top: 16px;
+    }
+
+    .step-number-watermark {
+      font-family: 'Fraunces', serif;
+      font-weight: 900;
+      font-size: 80px;
+      color: var(--accent);
+      opacity: 0.15;
+      line-height: 1;
+      margin-bottom: -20px;
+      user-select: none;
+    }
+
+    .step-icon-wrap {
+      width: 64px;
+      height: 64px;
+      background: rgba(42,111,151,0.06);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .step-title {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .step-body {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ===== REVENUE CARDS ===== */
+    .revenue-section {
+      background: var(--bg);
+    }
+
+    .revenue-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .revenue-grid { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    }
+
+    .revenue-card {
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform 200ms ease, box-shadow 200ms ease;
+    }
+
+    .revenue-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .revenue-card-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .revenue-card-body {
+      padding: 28px 28px 32px;
+    }
+
+    .revenue-kpi {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 48px;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .revenue-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+    }
+
+    .revenue-title {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .revenue-body {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .revenue-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 24px;
+    }
+
+    /* ===== ECONOMICS ===== */
+    .economics-section {
+      background: var(--surface);
+    }
+
+    .economics-card {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-pricing);
+      padding: 40px 32px;
+    }
+
+    @media (min-width: 768px) {
+      .economics-card { padding: 48px; }
+    }
+
+    .economics-title {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--text);
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 16px;
+    }
+
+    .calc-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .calc-label {
+      font-size: 15px;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .calc-value {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .calc-divider {
+      border: none;
+      border-top: 2px solid var(--border);
+      margin: 8px 0;
+    }
+
+    .calc-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 16px 0 0;
+      gap: 16px;
+    }
+
+    .calc-total-label {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text);
+    }
+
+    .calc-total-value {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 36px;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .calc-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+
+    /* ===== PRODUCT PREVIEW ===== */
+    .product-section {
+      background: var(--bg);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .product-grid { grid-template-columns: 1fr 1fr; gap: 64px; }
+    }
+
+    .product-image-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 16px 48px rgba(42,111,151,0.14);
+    }
+
+    .product-image-wrap img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+    }
+
+    @media (min-width: 768px) {
+      .product-image-wrap img { height: 440px; }
+    }
+
+    .product-content { }
+
+    .product-headline {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 28px;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .product-headline { font-size: 34px; }
+    }
+
+    .product-sub {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 32px;
+    }
+
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .feature-icon-wrap {
+      width: 44px;
+      height: 44px;
+      background: rgba(42,111,151,0.06);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feature-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .feature-body {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ===== TESTIMONIAL ===== */
+    .testimonial-section {
+      background: var(--surface);
+    }
+
+    .testimonial-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--surface);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-card) var(--radius-card) 0;
+      padding: 36px 40px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .testimonial-text {
+      font-size: 18px;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .testimonial-placeholder {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    /* ===== PRICING ===== */
+    .pricing-section {
+      background: var(--bg);
+    }
+
+    .pricing-card {
+      max-width: 560px;
+      margin: 0 auto;
+      background: var(--surface);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-pricing);
+      padding: 40px 32px;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .pricing-card { padding: 48px; }
+    }
+
+    .pricing-badge {
+      display: inline-block;
+      background: #E8F4FD;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: var(--radius-badge);
+      margin-bottom: 20px;
+    }
+
+    .pricing-price-wrap {
+      margin-bottom: 8px;
+    }
+
+    .pricing-price {
+      font-family: 'Fraunces', serif;
+      font-weight: 900;
+      font-size: 72px;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .pricing-period {
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .pricing-sub {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .pricing-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 24px;
+      text-align: left;
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 480px) {
+      .pricing-features { grid-template-columns: 1fr; }
+    }
+
+    .pricing-feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .pricing-feature-item svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .pricing-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 28px 0;
+    }
+
+    .pricing-cta-wrap { margin-bottom: 12px; }
+
+    .pricing-cta {
+      display: block;
+      width: 100%;
+      text-align: center;
+    }
+
+    .pricing-friction {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* ===== DISQUALIFICATION ===== */
+    .disq-section {
+      background: var(--surface);
+    }
+
+    .disq-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto 80px;
+    }
+
+    @media (min-width: 768px) {
+      .disq-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+
+    .disq-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .disq-card-title {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .disq-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .disq-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .disq-item svg { flex-shrink: 0; margin-top: 2px; }
+
+    /* FAQ */
+    .faq-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .faq-headline {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 24px;
+      color: var(--text);
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item:first-of-type {
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      cursor: pointer;
+      gap: 16px;
+    }
+
+    .faq-question-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      flex: 1;
+    }
+
+    .faq-chevron {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      transition: transform 300ms ease;
+      color: var(--primary);
+    }
+
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 300ms ease;
+    }
+
+    .faq-answer-inner {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      padding: 0 0 20px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .faq-answer { transition: none; }
+      .faq-chevron { transition: none; }
+    }
+
+    /* ===== FINAL CTA ===== */
+    .final-cta {
+      background: var(--primary);
+      padding: 64px 0;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .final-cta { padding: 96px 0; }
+    }
+
+    .final-cta-headline {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 32px;
+      color: #FFFFFF;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .final-cta-headline { font-size: 40px; }
+    }
+
+    .final-cta-sub {
+      font-size: 18px;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.6;
+      max-width: 560px;
+      margin: 0 auto 36px;
+    }
+
+    @media (min-width: 768px) {
+      .final-cta-sub { font-size: 20px; }
+    }
+
+    .final-cta-btn {
+      background: var(--accent);
+      color: #1A1A2E;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 18px 40px;
+      border-radius: var(--radius-btn);
+      box-shadow: 0 4px 16px rgba(244,162,97,0.45);
+      display: inline-block;
+      transition: background 200ms, transform 200ms;
+      margin-bottom: 16px;
+    }
+
+    .final-cta-btn:hover {
+      background: #E8954F;
+      transform: translateY(-1px);
+    }
+
+    .final-cta-friction {
+      font-size: 14px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 24px;
+    }
+
+    .final-cta-micro {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 48px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 32px;
+      }
+    }
+
+    .footer-logo {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--primary);
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+    }
+
+    .footer-nav a {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 500;
+      transition: color 200ms;
+    }
+
+    .footer-nav a:hover { color: var(--primary); }
+
+    .footer-contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footer-contacts a {
+      font-size: 14px;
+      color: var(--text-muted);
+      transition: color 200ms;
+    }
+
+    .footer-contacts a:hover { color: var(--primary); }
+
+    .footer-copy {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 24px;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      text-align: center;
+    }
+
+    /* ===== UTILITY ===== */
+    .text-center { text-align: center; }
+
+    .checkmark-green {
+      flex-shrink: 0;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" role="navigation" aria-label="Navigazione principale">
+    <div class="navbar-inner">
+      <a href="#" class="navbar-logo" aria-label="Farmacia+ homepage">Farmacia+</a>
+      <ul class="navbar-nav" role="list">
+        <li><a href="#come-funziona">Come funziona</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a href="#demo" class="btn-primary navbar-cta">Prenota una demo</a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero" aria-labelledby="hero-headline">
+    <div class="container">
+      <div class="hero-grid">
+
+        <div class="hero-content">
+          <div class="hero-badge">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <circle cx="7" cy="7" r="6" stroke="#2A6F97" stroke-width="1.5"/>
+              <path d="M4.5 7L6.5 9L9.5 5" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Piattaforma per farmacie
+          </div>
+
+          <h1 id="hero-headline" class="hero-headline">
+            I margini scendono da 5 anni. Il metro quadro che hai in fondo alla farmacia no.
+          </h1>
+
+          <p class="hero-sub">
+            Farmacia+ trasforma quello spazio in un ambulatorio a tempo. Tre flussi di ricavi per ogni visita. Break-even a 2 prenotazioni al mese.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#demo" class="btn-primary" id="cta-main">Prenota una demo</a>
+            <span class="hero-friction">Risposta entro 24 ore. Nessun impegno.</span>
+          </div>
+
+          <div class="hero-social-proof">
+            <span class="hero-social-proof-dot" aria-hidden="true"></span>
+            <span class="hero-social-proof-text">Casi pilota attivi in Italia — Farmacia Comunale Volla e altre strutture in fase di onboarding.</span>
+          </div>
+        </div>
+
+        <div class="hero-image-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=900&q=80"
+            alt="Spazio visita medica allestito all'interno di una farmacia moderna italiana"
+            width="900"
+            height="520"
+            loading="eager"
+            fetchpriority="high"
+          >
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROBLEM SECTION ===== -->
+  <section class="section problem-section" id="problema" aria-labelledby="problem-headline">
+    <div class="container">
+      <h2 id="problem-headline" class="section-headline fade-up">Il modello che conosci sta cedendo su tre fronti.</h2>
+
+      <div class="stat-cards">
+
+        <div class="stat-card fade-up">
+          <div class="stat-card-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 24L11 16L16 20L22 12L28 8" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M22 8H28V14" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="stat-kpi">-18%</div>
+          <div class="stat-label">marginalità sul farmaco etico rispetto al 2019</div>
+          <p class="stat-body">Sei anni di compressione continua. Le rinegoziazioni con i grossisti non recuperano più la differenza.</p>
+        </div>
+
+        <div class="stat-card fade-up" style="transition-delay: 80ms">
+          <div class="stat-card-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 8H28L26 22H6L4 8Z" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="26" r="1.5" stroke="#2A6F97" stroke-width="1.5"/>
+              <circle cx="20" cy="26" r="1.5" stroke="#2A6F97" stroke-width="1.5"/>
+              <path d="M8 14H24" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M22 8L24 4" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M26 6L28 2" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="stat-kpi">2024</div>
+          <div class="stat-label">anno di ingresso di Amazon Pharmacy in Italia</div>
+          <p class="stat-body">Il parafarmaceutico online ti erode il margine migliore. E il cliente che compra lì non torna al bancone.</p>
+        </div>
+
+        <div class="stat-card fade-up" style="transition-delay: 160ms">
+          <div class="stat-card-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="12" cy="10" r="3.5" stroke="#2A6F97" stroke-width="1.5"/>
+              <circle cx="20" cy="10" r="3.5" stroke="#2A6F97" stroke-width="1.5"/>
+              <path d="M4 26C4 22 7.58 19 12 19" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M20 19C24.42 19 28 22 28 26" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M14 24L18 20L22 24" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="stat-kpi">-12%</div>
+          <div class="stat-label">foot traffic medio nelle farmacie di quartiere</div>
+          <p class="stat-body">Meno persone entrano ogni anno. Aggiungere uno scaffale non inverte questa curva.</p>
+        </div>
+
+      </div>
+
+      <p class="problem-closing fade-up">Vendere prodotti non basta più.</p>
+    </div>
+  </section>
+
+  <!-- ===== SOLUTION SECTION ===== -->
+  <section class="section solution-section" id="soluzione" aria-labelledby="solution-headline">
+    <div class="container">
+      <div class="solution-grid">
+
+        <div class="solution-image-wrap fade-up">
+          <img
+            src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80"
+            alt="Farmacista al bancone con paziente di fronte in una farmacia moderna"
+            width="800"
+            height="460"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="solution-content fade-up" style="transition-delay: 120ms">
+          <h2 id="solution-headline" class="solution-headline">Lo spazio in fondo alla tua farmacia diventa un ambulatorio a tempo.</h2>
+
+          <p class="solution-sub">
+            Farmacia+ connette i medici del territorio con la tua struttura. Loro pubblicano le disponibilità, i pazienti prenotano online, tu incassi tre ricavi per ogni visita. Senza cercare nessuno, senza gestire nulla.
+          </p>
+
+          <ul class="solution-bullets" role="list">
+            <li class="solution-bullet">
+              <svg class="checkmark-green" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="10" stroke="#52B788" stroke-width="1.5"/>
+                <path d="M7 11L10 14L15 8" stroke="#52B788" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Zero investimento in attrezzature
+            </li>
+            <li class="solution-bullet">
+              <svg class="checkmark-green" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="10" stroke="#52B788" stroke-width="1.5"/>
+                <path d="M7 11L10 14L15 8" stroke="#52B788" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Zero gestione di medici e agende
+            </li>
+            <li class="solution-bullet">
+              <svg class="checkmark-green" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="10" stroke="#52B788" stroke-width="1.5"/>
+                <path d="M7 11L10 14L15 8" stroke="#52B788" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Zero commissioni sulle visite
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="section how-section" id="come-funziona" aria-labelledby="how-headline">
+    <div class="container">
+      <h2 id="how-headline" class="section-headline fade-up">Tre azioni. Poi tutto gira in automatico.</h2>
+
+      <div class="steps-grid">
+
+        <div class="step-card fade-up">
+          <div class="step-number-watermark" aria-hidden="true">01</div>
+          <div class="step-icon-wrap" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="8" y="10" width="32" height="30" rx="4" stroke="#2A6F97" stroke-width="1.5"/>
+              <path d="M16 8V14" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M32 8V14" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M8 20H40" stroke="#2A6F97" stroke-width="1.5"/>
+              <rect x="14" y="26" width="6" height="6" rx="1" stroke="#2A6F97" stroke-width="1.5"/>
+              <rect x="28" y="26" width="6" height="6" rx="1" stroke="#2A6F97" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3 class="step-title">Pubblichi gli spazi disponibili</h3>
+          <p class="step-body">Indichi quali ore e quali giorni il locale è libero. Cinque minuti la prima volta, poi non ci torni.</p>
+        </div>
+
+        <div class="step-card fade-up" style="transition-delay: 80ms">
+          <div class="step-number-watermark" aria-hidden="true">02</div>
+          <div class="step-icon-wrap" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="24" cy="16" r="8" stroke="#2A6F97" stroke-width="1.5"/>
+              <path d="M10 40C10 33.4 16.3 28 24 28C31.7 28 38 33.4 38 40" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M30 12L33 15L38 9" stroke="#52B788" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="step-title">I medici del territorio si iscrivono e gestiscono le agende</h3>
+          <p class="step-body">Si registrano in autonomia, caricano le specializzazioni, scelgono gli slot. Tu non cerchi nessuno e non gestisci nessuna agenda.</p>
+        </div>
+
+        <div class="step-card fade-up" style="transition-delay: 160ms">
+          <div class="step-number-watermark" aria-hidden="true">03</div>
+          <div class="step-icon-wrap" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="14" y="6" width="20" height="36" rx="4" stroke="#2A6F97" stroke-width="1.5"/>
+              <path d="M14 12H34" stroke="#2A6F97" stroke-width="1.5"/>
+              <path d="M14 36H34" stroke="#2A6F97" stroke-width="1.5"/>
+              <circle cx="24" cy="39" r="2" stroke="#2A6F97" stroke-width="1.5"/>
+              <path d="M20 22H28" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M20 26H26" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="32" cy="14" r="5" fill="#52B788"/>
+              <path d="M30 14L31.5 15.5L34.5 12" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="step-title">I pazienti prenotano online e vengono da te</h3>
+          <p class="step-body">La prenotazione arriva sul telefono del medico e su quello del paziente. Il giorno della visita, il paziente entra dalla tua porta.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REVENUE CARDS ===== -->
+  <section class="section revenue-section" id="ricavi" aria-labelledby="revenue-headline">
+    <div class="container">
+      <h2 id="revenue-headline" class="section-headline fade-up">Ogni visita in farmacia attiva 3 flussi di ricavi.</h2>
+
+      <div class="revenue-grid">
+
+        <div class="revenue-card fade-up">
+          <img
+            class="revenue-card-image"
+            src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&q=80"
+            alt="Paziente che entra in una farmacia moderna"
+            width="600"
+            height="200"
+            loading="lazy"
+          >
+          <div class="revenue-card-body">
+            <div class="revenue-kpi">+30-50</div>
+            <div class="revenue-label">nuovi pazienti al mese*</div>
+            <h3 class="revenue-title">Pazienti nuovi ogni settimana</h3>
+            <p class="revenue-body">Ogni prenotazione porta un paziente dentro la tua farmacia. Molti entrano per la prima volta.</p>
+          </div>
+        </div>
+
+        <div class="revenue-card fade-up" style="transition-delay: 80ms">
+          <img
+            class="revenue-card-image"
+            src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=600&q=80"
+            alt="Farmacista al bancone con cliente dopo visita medica"
+            width="600"
+            height="200"
+            loading="lazy"
+          >
+          <div class="revenue-card-body">
+            <div class="revenue-kpi">60-80%</div>
+            <div class="revenue-label">acquista al bancone subito dopo*</div>
+            <h3 class="revenue-title">Vendite dirette post-visita</h3>
+            <p class="revenue-body">Il paziente esce dalla visita con una ricetta. Il bancone è a tre metri. La maggior parte acquista subito.</p>
+          </div>
+        </div>
+
+        <div class="revenue-card fade-up" style="transition-delay: 160ms">
+          <img
+            class="revenue-card-image"
+            src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?w=600&q=80"
+            alt="Medico in studio ambulatoriale ricavato in una farmacia"
+            width="600"
+            height="200"
+            loading="lazy"
+          >
+          <div class="revenue-card-body">
+            <div class="revenue-kpi">€300-800</div>
+            <div class="revenue-label">al mese per medico attivo*</div>
+            <h3 class="revenue-title">Affitti lo spazio ai professionisti</h3>
+            <p class="revenue-body">Un ricavo mensile ricorrente. Incassi l'affitto ogni mese, con o senza visite.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="revenue-note fade-up">*Stima media di mercato. I risultati variano.</p>
+    </div>
+  </section>
+
+  <!-- ===== ECONOMICS ===== -->
+  <section class="section economics-section" id="simulazione" aria-labelledby="econ-headline">
+    <div class="container">
+      <div class="economics-card fade-up">
+        <h2 id="econ-headline" class="economics-title">I numeri di una farmacia media in un mese.</h2>
+
+        <div class="calc-row">
+          <span class="calc-label">2 medici attivi × 20 visite ciascuno</span>
+          <span class="calc-value">40 visite/mese</span>
+        </div>
+        <div class="calc-row">
+          <span class="calc-label">Vendite post-visita (stima 60% × €42)</span>
+          <span class="calc-value" style="color: var(--secondary)">+€1.008</span>
+        </div>
+        <div class="calc-row">
+          <span class="calc-label">Affitto spazi (2 medici × €400)</span>
+          <span class="calc-value" style="color: var(--secondary)">+€800</span>
+        </div>
+        <div class="calc-row">
+          <span class="calc-label">Costo Farmacia+</span>
+          <span class="calc-value" style="color: var(--danger)">-€79</span>
+        </div>
+
+        <hr class="calc-divider">
+
+        <div class="calc-total-row">
+          <span class="calc-total-label">Netto stimato</span>
+          <span class="calc-total-value">+€1.729/mese</span>
+        </div>
+
+        <p class="calc-note">Break-even: 2 visite al mese. Stima indicativa basata su parametri medi di mercato.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCT PREVIEW ===== -->
+  <section class="section product-section" id="piattaforma" aria-labelledby="product-headline">
+    <div class="container">
+      <div class="product-grid">
+
+        <div class="product-image-wrap fade-up">
+          <img
+            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"
+            alt="Schermata della dashboard Farmacia+ con calendario visite e pannello analytics"
+            width="800"
+            height="440"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="product-content fade-up" style="transition-delay: 120ms">
+          <h2 id="product-headline" class="product-headline">Piattaforma pronta all'uso.</h2>
+          <p class="product-sub">Nessun corso di formazione. Nessun IT interno. Accedi, inserisci gli spazi disponibili, vai.</p>
+
+          <div class="feature-list">
+
+            <div class="feature-item">
+              <div class="feature-icon-wrap" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="17" rx="2" stroke="#2A6F97" stroke-width="1.5"/>
+                  <path d="M3 9H21" stroke="#2A6F97" stroke-width="1.5"/>
+                  <path d="M8 2V6" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M16 2V6" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round"/>
+                  <rect x="7" y="13" width="4" height="4" rx="0.5" stroke="#2A6F97" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div>
+                <div class="feature-title">Gestione agende integrata</div>
+                <div class="feature-body">Il medico gestisce il proprio calendario in autonomia. Tu vedi tutto da un pannello unico.</div>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <div class="feature-icon-wrap" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2C9.24 2 7 4.24 7 7V12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12V7C17 4.24 14.76 2 12 2Z" stroke="#2A6F97" stroke-width="1.5"/>
+                  <path d="M12 17V20" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M8 20H16" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round"/>
+                  <circle cx="18" cy="5" r="3" fill="#F4A261"/>
+                </svg>
+              </div>
+              <div>
+                <div class="feature-title">Notifiche SMS + email automatiche</div>
+                <div class="feature-body">Conferme, promemoria e disdette partono da soli. Nessuno chiama la farmacia per sapere l'orario.</div>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <div class="feature-icon-wrap" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" stroke="#2A6F97" stroke-width="1.5"/>
+                  <path d="M7 16V12" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M11 16V9" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M15 16V13" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M19 16V10" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <div class="feature-title">Dashboard analytics</div>
+                <div class="feature-body">Visite per medico, ricavi per mese, tasso di occupazione. Tutto in una schermata.</div>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <div class="feature-icon-wrap" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2L4 6V12C4 16.4 7.6 20.6 12 22C16.4 20.6 20 16.4 20 12V6L12 2Z" stroke="#2A6F97" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M9 12L11 14L15 10" stroke="#52B788" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <div class="feature-title">Privacy GDPR compliant</div>
+                <div class="feature-body">Farmacia+ gestisce i dati sanitari secondo la normativa italiana ed europea. Il contratto stabilisce il responsabile del trattamento.</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIAL ===== -->
+  <section class="section testimonial-section" id="testimonial" aria-labelledby="testimonial-headline">
+    <div class="container">
+      <h2 id="testimonial-headline" class="section-headline fade-up">Chi l'ha attivato prima.</h2>
+
+      <div class="testimonial-card fade-up">
+        <p class="testimonial-text">"Casi pilota in corso. Farmacia Comunale Volla e altre strutture in fase di onboarding."</p>
+        <p class="testimonial-placeholder">[SOSTITUIRE CON TESTIMONIAL REALE — formato: before + action + specific outcome + timeframe + emotion]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICING ===== -->
+  <section class="section pricing-section" id="pricing" aria-labelledby="pricing-headline">
+    <div class="container">
+      <h2 id="pricing-headline" class="section-headline fade-up">Un prezzo. Tutto dentro.</h2>
+
+      <div class="pricing-card fade-up">
+        <span class="pricing-badge">Piano Farmacia+</span>
+
+        <div class="pricing-price-wrap">
+          <span class="pricing-price">€79</span>
+          <span class="pricing-period"> / mese</span>
+        </div>
+
+        <p class="pricing-sub">Nessuna commissione sulle visite. Nessun setup fee. Disdetta libera ogni mese.</p>
+
+        <div class="pricing-features" role="list">
+          <div class="pricing-feature-item" role="listitem">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="7" stroke="#52B788" stroke-width="1.5"/>
+              <path d="M5 8L7 10L11 6" stroke="#52B788" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Pubblicazione spazi
+          </div>
+          <div class="pricing-feature-item" role="listitem">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="7" stroke="#52B788" stroke-width="1.5"/>
+              <path d="M5 8L7 10L11 6" stroke="#52B788" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Profili medici verificati
+          </div>
+          <div class="pricing-feature-item" role="listitem">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="7" stroke="#52B788" stroke-width="1.5"/>
+              <path d="M5 8L7 10L11 6" stroke="#52B788" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Gestione agende
+          </div>
+          <div class="pricing-feature-item" role="listitem">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="7" stroke="#52B788" stroke-width="1.5"/>
+              <path d="M5 8L7 10L11 6" stroke="#52B788" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Pagamento online integrato
+          </div>
+          <div class="pricing-feature-item" role="listitem">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="7" stroke="#52B788" stroke-width="1.5"/>
+              <path d="M5 8L7 10L11 6" stroke="#52B788" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Prenotazioni online
+          </div>
+          <div class="pricing-feature-item" role="listitem">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="7" stroke="#52B788" stroke-width="1.5"/>
+              <path d="M5 8L7 10L11 6" stroke="#52B788" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Privacy GDPR
+          </div>
+          <div class="pricing-feature-item" role="listitem">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="7" stroke="#52B788" stroke-width="1.5"/>
+              <path d="M5 8L7 10L11 6" stroke="#52B788" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Notifiche SMS + email
+          </div>
+          <div class="pricing-feature-item" role="listitem">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="7" stroke="#52B788" stroke-width="1.5"/>
+              <path d="M5 8L7 10L11 6" stroke="#52B788" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Supporto chat feriale
+          </div>
+          <div class="pricing-feature-item" role="listitem">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="7" stroke="#52B788" stroke-width="1.5"/>
+              <path d="M5 8L7 10L11 6" stroke="#52B788" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Dashboard analytics
+          </div>
+          <div class="pricing-feature-item" role="listitem">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="7" stroke="#52B788" stroke-width="1.5"/>
+              <path d="M5 8L7 10L11 6" stroke="#52B788" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Aggiornamenti inclusi
+          </div>
+          <div class="pricing-feature-item" role="listitem">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="7" stroke="#52B788" stroke-width="1.5"/>
+              <path d="M5 8L7 10L11 6" stroke="#52B788" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Onboarding guidato
+          </div>
+          <div class="pricing-feature-item" role="listitem">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="7" stroke="#52B788" stroke-width="1.5"/>
+              <path d="M5 8L7 10L11 6" stroke="#52B788" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Nessun vincolo annuale
+          </div>
+        </div>
+
+        <hr class="pricing-divider">
+
+        <div class="pricing-cta-wrap">
+          <a href="#demo" class="btn-primary pricing-cta">Prenota una demo</a>
+        </div>
+        <p class="pricing-friction">Risposta entro 24 ore. Nessun impegno.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DISQUALIFICATION + FAQ ===== -->
+  <section class="section disq-section" id="faq" aria-labelledby="disq-headline">
+    <div class="container">
+
+      <h2 id="disq-headline" class="section-headline fade-up" style="margin-bottom: 40px">Farmacia+ fa per te?</h2>
+
+      <div class="disq-grid">
+        <div class="disq-card fade-up">
+          <h3 class="disq-card-title" style="color: var(--secondary)">Farmacia+ fa per te se:</h3>
+          <ul class="disq-list" role="list">
+            <li class="disq-item">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="9" stroke="#52B788" stroke-width="1.5"/>
+                <path d="M6.5 10L9 12.5L13.5 7.5" stroke="#52B788" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Hai uno spazio di almeno 10-12 mq non occupato in pianta stabile
+            </li>
+            <li class="disq-item">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="9" stroke="#52B788" stroke-width="1.5"/>
+                <path d="M6.5 10L9 12.5L13.5 7.5" stroke="#52B788" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              La tua farmacia ha un traffico minimo di 80-100 persone al giorno
+            </li>
+            <li class="disq-item">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="9" stroke="#52B788" stroke-width="1.5"/>
+                <path d="M6.5 10L9 12.5L13.5 7.5" stroke="#52B788" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Cerchi un ricavo aggiuntivo senza assumere personale o gestire nuove operazioni
+            </li>
+            <li class="disq-item">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="9" stroke="#52B788" stroke-width="1.5"/>
+                <path d="M6.5 10L9 12.5L13.5 7.5" stroke="#52B788" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Vuoi attrarre nuovi clienti che oggi non entrano per comprare prodotti
+            </li>
+          </ul>
+        </div>
+
+        <div class="disq-card fade-up" style="transition-delay: 80ms">
+          <h3 class="disq-card-title" style="color: var(--danger)">Farmacia+ NON fa per te se:</h3>
+          <ul class="disq-list" role="list">
+            <li class="disq-item">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="9" stroke="#EF4444" stroke-width="1.5"/>
+                <path d="M7 7L13 13M13 7L7 13" stroke="#EF4444" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              Non hai nessuno spazio fisico separabile dal bancone e dall'area di vendita
+            </li>
+            <li class="disq-item">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="9" stroke="#EF4444" stroke-width="1.5"/>
+                <path d="M7 7L13 13M13 7L7 13" stroke="#EF4444" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              La tua farmacia è già satura di flusso e non cerchi nuovi pazienti
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="faq-wrap fade-up" style="margin-top: 72px">
+        <h3 class="faq-headline">Domande frequenti</h3>
+
+        <div class="faq-item" id="faq-1">
+          <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-1" onclick="toggleFaq(this)">
+            <span class="faq-question-text">Devo avere uno spazio dedicato già allestito?</span>
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 7.5L10 12.5L15 7.5" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="faq-answer" id="faq-answer-1" role="region">
+            <div class="faq-answer-inner">Bastano 10-12 mq con una porta. L'arredamento minimale (scrivania, due sedie, lettino opzionale) lo porta il medico o lo accordate insieme. Farmacia+ non vende attrezzature e non richiede investimenti strutturali prima dell'attivazione.</div>
+          </div>
+        </div>
+
+        <div class="faq-item" id="faq-2">
+          <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-2" onclick="toggleFaq(this)">
+            <span class="faq-question-text">Come arrivano i medici alla mia farmacia?</span>
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 7.5L10 12.5L15 7.5" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="faq-answer" id="faq-answer-2" role="region">
+            <div class="faq-answer-inner">Si registrano in autonomia sulla piattaforma, indicano le specializzazioni e scelgono le farmacie nella loro area. Farmacia+ verifica i dati di iscrizione all'ordine prima dell'attivazione del profilo. Tu non cerchi nessuno e non fai colloqui.</div>
+          </div>
+        </div>
+
+        <div class="faq-item" id="faq-3">
+          <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-3" onclick="toggleFaq(this)">
+            <span class="faq-question-text">Chi gestisce la privacy dei pazienti e le ricette?</span>
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 7.5L10 12.5L15 7.5" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="faq-answer" id="faq-answer-3" role="region">
+            <div class="faq-answer-inner">Il medico è il titolare del trattamento dei dati sanitari. Farmacia+ opera come responsabile del trattamento e fornisce i contratti DPA conformi al GDPR già pronti. Le ricette rimangono tra medico e paziente: la farmacia le riceve solo quando il paziente si presenta al bancone per l'acquisto.</div>
+          </div>
+        </div>
+
+        <div class="faq-item" id="faq-4">
+          <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-4" onclick="toggleFaq(this)">
+            <span class="faq-question-text">Se nella mia area nessun medico si iscrive, cosa succede?</span>
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 7.5L10 12.5L15 7.5" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="faq-answer" id="faq-answer-4" role="region">
+            <div class="faq-answer-inner">In fase di onboarding, il team Farmacia+ contatta i medici di medicina generale e gli specialisti della tua zona per presentare la piattaforma. Se entro 60 giorni dall'attivazione nessun medico pubblica disponibilità nella tua farmacia, puoi disdire senza costi aggiuntivi.</div>
+          </div>
+        </div>
+
+        <div class="faq-item" id="faq-5">
+          <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-5" onclick="toggleFaq(this)">
+            <span class="faq-question-text">Posso disdire in qualsiasi momento?</span>
+            <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 7.5L10 12.5L15 7.5" stroke="#2A6F97" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="faq-answer" id="faq-answer-5" role="region">
+            <div class="faq-answer-inner">Il piano è mensile. Disdici entro il giorno 25 del mese in corso e il rinnovo successivo non parte. Nessuna penale, nessuna comunicazione via raccomandata.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FINAL CTA ===== -->
+  <section class="final-cta" id="demo" aria-labelledby="final-cta-headline">
+    <div class="container">
+      <h2 id="final-cta-headline" class="final-cta-headline fade-up">Attiviamo la tua farmacia questa settimana.</h2>
+      <p class="final-cta-sub fade-up">Primo mese di prova. Disdetta libera. Se non funziona, chiudiamo qui.</p>
+      <div class="fade-up">
+        <a href="#demo" class="final-cta-btn" id="cta-final">Prenota una demo</a>
+      </div>
+      <p class="final-cta-friction fade-up">Risposta entro 24 ore. Nessun impegno.</p>
+      <p class="final-cta-micro fade-up">Le farmacie attivate raggiungono il break-even nella prima settimana. Il costo è 79€. Servono 2 visite.</p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <a href="#" class="footer-logo" aria-label="Farmacia+ homepage">Farmacia+</a>
+        <nav class="footer-nav" aria-label="Link footer">
+          <a href="#">Chi siamo</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Termini di servizio</a>
+          <a href="#">Contatti</a>
+        </nav>
+        <div class="footer-contacts">
+          <a href="mailto:info@farmaciaplus.it">info@farmaciaplus.it</a>
+          <a href="tel:">[INSERIRE NUMERO]</a>
+        </div>
+      </div>
+      <p class="footer-copy">
+        &copy; 2025 Farmacia+ Srl. Tutti i diritti riservati. P.IVA [INSERIRE P.IVA]
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // ===== INTERSECTION OBSERVER — fade-up =====
+    (function () {
+      var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!prefersReduced) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.fade-up').forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        // If reduced motion, make all visible immediately
+        document.querySelectorAll('.fade-up').forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+    })();
+
+    // ===== FAQ ACCORDION =====
+    function toggleFaq(btn) {
+      var item = btn.closest('.faq-item');
+      var answer = item.querySelector('.faq-answer');
+      var isOpen = item.classList.contains('open');
+
+      // Close all open items
+      document.querySelectorAll('.faq-item.open').forEach(function (openItem) {
+        openItem.classList.remove('open');
+        openItem.querySelector('.faq-answer').style.maxHeight = '0';
+        openItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+      });
+
+      // If the clicked item was not open, open it
+      if (!isOpen) {
+        item.classList.add('open');
+        var inner = answer.querySelector('.faq-answer-inner');
+        answer.style.maxHeight = inner.scrollHeight + 'px';
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    // ===== NAVBAR SCROLL SHADOW =====
+    (function () {
+      var navbar = document.querySelector('.navbar');
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 8) {
+          navbar.style.boxShadow = '0 2px 16px rgba(42,111,151,0.12)';
+        } else {
+          navbar.style.boxShadow = '0 1px 0 #E2E8F0, 0 2px 8px rgba(42,111,151,0.06)';
+        }
+      }, { passive: true });
+    })();
+  </script>
+
+</body>
+</html>
